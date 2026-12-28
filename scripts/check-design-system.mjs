@@ -224,12 +224,60 @@ export function validateDesignSystem(ds) {
       errors.push('9. Craft: craft.physicalMetaphor is required (concrete real-world material/artifact).');
     }
     if (!ds.craft.inspiration || typeof ds.craft.inspiration !== 'object') {
-      errors.push('9. Craft: craft.inspiration (inDomain, outsideIndustry, blendPrinciple) is required — complete both in-domain and outside-industry inspiration.');
+      errors.push('9. Craft: craft.inspiration object is required (inDomain, outsideIndustry, blockedFallbackAskedUser, blendPrinciple, uiTrace).');
     } else {
-      for (const ik of ['inDomain', 'outsideIndustry', 'blendPrinciple']) {
-        if (!isFilled(ds.craft.inspiration[ik])) {
-          errors.push(`9. Craft: craft.inspiration.${ik} is required (never skip 2-lens inspiration blending).`);
+      const insp = ds.craft.inspiration;
+      const FAKE_INSP_URL_RE = /^https?:\/\/(?:www\.)?(?:example\.(?:com|org|net)|placeholder\.com|fake\.com|test\.com|localhost)(?:\/|$)/i;
+      const REAL_INSP_URL_RE = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
+      let anyBlocked = false;
+
+      if (!insp.inDomain || typeof insp.inDomain !== 'object') {
+        errors.push('9. Craft: craft.inspiration.inDomain must be an object ({ dribbble, lapaNinja, liveProducts }).');
+      } else {
+        for (const key of ['dribbble', 'lapaNinja']) {
+          const val = insp.inDomain[key];
+          if (!isFilled(val)) {
+            errors.push(`9. Craft: craft.inspiration.inDomain.${key} is required (notes or "blocked-asked-user").`);
+          } else if (val.trim().toLowerCase() === 'blocked-asked-user') {
+            anyBlocked = true;
+          }
         }
+        const live = insp.inDomain.liveProducts;
+        if (!Array.isArray(live) || live.length < 1) {
+          errors.push('9. Craft: craft.inspiration.inDomain.liveProducts must list at least 1 real http(s) URL of a live category product inspected in the browser.');
+        } else {
+          live.forEach((u, idx) => {
+            if (!isFilled(u) || !REAL_INSP_URL_RE.test(u.trim()) || FAKE_INSP_URL_RE.test(u.trim())) {
+              errors.push(`9. Craft: craft.inspiration.inDomain.liveProducts[${idx}] must be a real http(s) URL (got: "${u}").`);
+            }
+          });
+        }
+      }
+
+      if (!insp.outsideIndustry || typeof insp.outsideIndustry !== 'object') {
+        errors.push('9. Craft: craft.inspiration.outsideIndustry must be an object ({ pinterest, realWorldSource }).');
+      } else {
+        const pin = insp.outsideIndustry.pinterest;
+        if (!isFilled(pin)) {
+          errors.push('9. Craft: craft.inspiration.outsideIndustry.pinterest is required (notes or "blocked-asked-user").');
+        } else if (pin.trim().toLowerCase() === 'blocked-asked-user') {
+          anyBlocked = true;
+        }
+        if (!isFilled(insp.outsideIndustry.realWorldSource)) {
+          errors.push('9. Craft: craft.inspiration.outsideIndustry.realWorldSource is required (concrete outside reference studied).');
+        }
+      }
+
+      if (anyBlocked && insp.blockedFallbackAskedUser !== true) {
+        errors.push('9. Craft: a site was marked "blocked-asked-user", so craft.inspiration.blockedFallbackAskedUser must be true (stop and ask the user for a reference before designing).');
+      }
+
+      if (!isFilled(insp.blendPrinciple)) {
+        errors.push('9. Craft: craft.inspiration.blendPrinciple is required (how outside qualities merge with in-domain craft into one world).');
+      }
+
+      if (!Array.isArray(insp.uiTrace) || insp.uiTrace.length < 2 || !insp.uiTrace.every(isFilled)) {
+        errors.push('9. Craft: craft.inspiration.uiTrace must contain at least 2 concrete entries naming the built sections/elements shaped by BOTH in-domain and outside-industry inspiration.');
       }
     }
     if (!isFilled(ds.craft.macroLayout)) {

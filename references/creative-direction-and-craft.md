@@ -20,12 +20,12 @@ Never copy one whole reference site. Combine three separate axes so no single te
 2. **Interaction & Motion Language:** Exact easing curve (`cubic-bezier(...)` or spring params) and scroll choreography (scroll-linked reveals, sticky stage transitions, parallax depth, tactile drag/drop) — **never** default generic fade-in-up on every card.
 3. **Brand Materiality & Type:** Derived strictly from this brand's 8-part Design System.
 
-### 2-Lens Inspiration Blend (In-Domain + Outside Industry)
-Never stop at one source or recycle a single site's look. Combine two complementary lenses — merging an outside reference's underlying qualities with in-domain craft — to invent one coherent, original direction:
-- **In-Domain (don't settle for just one):** Browse **Dribbble**, **Lapa Ninja**, and **live real-world products** using your browser tool to understand category clarity and craft — treat flashy shots as sparks, never layouts to copy.
-- **Outside the Industry:** Browse **Pinterest** and real-life visual worlds *outside* web/app UI (art, photography, print, architecture, objects, nature). Extract a colour harmony, proportion, mood, or rhythm — never paste the literal object onto a normal template.
-- **No Post-Hoc Box-Ticking (Trace & Show Both Lenses to the User):** Finish both inspiration lenses **before** writing a single line of `concepts-board.html` or page CSS. Never log references after the fact or patch a photo onto an existing layout. Every concept must visibly fuse concrete traits from **both** lenses (structural/UI craft from `inDomain` + materiality, colour tension, proportion, or rhythm from `outsideIndustry`) — and **always share a short summary with the user in chat** naming (1) the **in-domain inspiration**, (2) the **outside-industry inspiration**, and (3) **how both were blended** into the exact built sections/elements.
-- **Blocked or Disliked Fallback (Guide the User):** If Dribbble, Lapa Ninja, or Pinterest hits a login wall/bot gate — OR if the user dislikes the first design — guide the user to try visiting them and share **any** real-world picture or object they genuinely love so you can derive a fresh visual direction directly from it.
+### 2-Lens Inspiration Blend (Trigger -> Action, Enforced by `check-design-system.mjs`)
+Combine two complementary lenses — merging an outside reference's underlying qualities with in-domain craft — to invent one coherent, original direction:
+- **In-domain (`craft.inspiration.inDomain`) ->** Inspect **Dribbble**, **Lapa Ninja**, AND at least 1 **live category product URL** (`liveProducts: ["https://..."]`) in Chrome before writing `concepts-board.html`.
+- **Outside industry (`craft.inspiration.outsideIndustry`) ->** Inspect **Pinterest** AND a concrete **real-world source** outside web/app UI (`realWorldSource`). Extract colour harmony, materiality, proportion, or rhythm — never paste the literal object onto a template.
+- **Site blocked or login-walled ->** Write `"blocked-asked-user"` in that field, **STOP**, ask the user to check it or share any real-world image/object they love, and set `blockedFallbackAskedUser: true` (`check-design-system.mjs` fails otherwise).
+- **Trace & report ->** Write `blendPrinciple` and 2+ concrete `uiTrace` entries naming the exact built sections shaped by *both* lenses. Share a short summary in chat at concept presentation and handoff: (1) in-domain inspiration, (2) outside-industry inspiration, (3) how both were blended.
 
 ---
 

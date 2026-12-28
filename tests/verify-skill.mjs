@@ -167,9 +167,21 @@ const validBrand = {
   craft: {
     physicalMetaphor: 'Thermal cafe receipt clipped to a warm walnut counter tray.',
     inspiration: {
-      inDomain: 'Reviewed live receipt-style finance apps plus Dribbble and Lapa Ninja clean ledger layouts.',
-      outsideIndustry: 'Studied physical vintage cafe receipt pads and letterpress counter dockets outside software UI.',
-      blendPrinciple: 'Paired clear digital entry ergonomics with quiet paper warmth and hairline receipt structure.'
+      inDomain: {
+        dribbble: 'Reviewed receipt-style finance UI explorations for clarity and hierarchy.',
+        lapaNinja: 'Reviewed clean single-column editorial landing structures.',
+        liveProducts: ['https://linear.app/features', 'https://stripe.com/invoicing']
+      },
+      outsideIndustry: {
+        pinterest: 'Studied tactile paper receipts and warm stationery compositions.',
+        realWorldSource: 'Vintage cafe thermal receipt pads and letterpress counter dockets.'
+      },
+      blockedFallbackAskedUser: false,
+      blendPrinciple: 'Paired clear digital entry ergonomics with quiet paper warmth and hairline receipt structure.',
+      uiTrace: [
+        'In-domain: top nav and quick-add rhythm from live invoicing tools.',
+        'Outside-industry: perforated hairline borders and warm thermal-paper tonal layering across the ledger card.'
+      ]
     },
     macroLayout: 'Asymmetric editorial receipt rail on left, live tally sheet on right.',
     motionLanguage: {
@@ -492,19 +504,38 @@ test('check-design-system enforces 10+ sources, all 6 categories, 6+ domains, an
   assert.equal(validateDesignSystem(unverifiedOk).ok, true);
 });
 
-// 5l. 2-Lens Inspiration gate (enforce inDomain, outsideIndustry, blendPrinciple)
-test('check-design-system rejects missing craft.inspiration fields', () => {
+// 5l. 2-Lens Inspiration structured gate (pstack Encode-Lessons-in-Structure)
+test('check-design-system enforces structured craft.inspiration fields, liveProducts, blocked fallback, and uiTrace', () => {
   const noInsp = structuredClone(validBrand);
   delete noInsp.craft.inspiration;
-  const r1 = validateDesignSystem(noInsp);
-  assert.equal(r1.ok, false);
-  assert.ok(r1.errors.some((e) => e.includes('craft.inspiration')));
+  assert.equal(validateDesignSystem(noInsp).ok, false);
 
-  const partialInsp = structuredClone(validBrand);
-  partialInsp.craft.inspiration.outsideIndustry = '';
-  const r2 = validateDesignSystem(partialInsp);
-  assert.equal(r2.ok, false);
-  assert.ok(r2.errors.some((e) => e.includes('craft.inspiration.outsideIndustry')));
+  const noLive = structuredClone(validBrand);
+  noLive.craft.inspiration.inDomain.liveProducts = [];
+  const rLive = validateDesignSystem(noLive);
+  assert.equal(rLive.ok, false);
+  assert.ok(rLive.errors.some((e) => e.includes('liveProducts')));
+
+  const fakeLive = structuredClone(validBrand);
+  fakeLive.craft.inspiration.inDomain.liveProducts = ['https://example.com/fake'];
+  assert.equal(validateDesignSystem(fakeLive).ok, false);
+
+  const blockedNoAsk = structuredClone(validBrand);
+  blockedNoAsk.craft.inspiration.outsideIndustry.pinterest = 'blocked-asked-user';
+  blockedNoAsk.craft.inspiration.blockedFallbackAskedUser = false;
+  const rBlocked = validateDesignSystem(blockedNoAsk);
+  assert.equal(rBlocked.ok, false);
+  assert.ok(rBlocked.errors.some((e) => e.includes('blockedFallbackAskedUser')));
+
+  const blockedAsked = structuredClone(blockedNoAsk);
+  blockedAsked.craft.inspiration.blockedFallbackAskedUser = true;
+  assert.equal(validateDesignSystem(blockedAsked).ok, true);
+
+  const noTrace = structuredClone(validBrand);
+  noTrace.craft.inspiration.uiTrace = ['Only one entry'];
+  const rTrace = validateDesignSystem(noTrace);
+  assert.equal(rTrace.ok, false);
+  assert.ok(rTrace.errors.some((e) => e.includes('uiTrace')));
 });
 
 // 6. End-to-end CLI smoke test in a temp directory
