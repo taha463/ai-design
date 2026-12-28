@@ -52,7 +52,7 @@ After that, it works through four stages:
 - Step 3 builds the screens from `tokens.css`, committing to hero and footer directions up front, blending imagery into the background instead of dropping raw photos into boxes, and adding CSS/JS motion matched to the brand's feel (including 1 or 2 custom interactive moments).
 - Step 4 runs `scripts/slop-audit.mjs`, checks the whole page together for coherence, and asks whether the layout still feels like the brand when you cover the logo.
 
-Every visual board (`ux-foundation-and-wireframe.html`, `concepts-board.html`, and `design-system.html`) renders as plain local HTML in your browser, so you do not need Figma or Paper credits to use the skill. Paper and Figma remain optional when you want to edit frames by hand.
+Every visual board (`ux-foundation-and-wireframe.html`, `concepts-board.html`, and `design-system.html`) renders as plain local HTML in your browser, so you do not need any paid design tool credits to use the skill.
 
 ## Install
 
@@ -103,7 +103,7 @@ ai-design/
 
 ## Credits
 
-This project builds on publicly shared design-system and UX workflows from the community, including Chip Dong Lim's "Ship consistent UIs with AI" checklist and 6 slop checks, Paper canvas workflows, and Google's UX design thinking process, extended with strict citation checks, 2-lens inspiration blending, local HTML studio boards, hero and footer direction guides, motion rules, and automated Node scripts.
+This project builds on publicly shared design-system and UX workflows from the community, including Chip Dong Lim's "Ship consistent UIs with AI" checklist and 6 slop checks and Google's UX design thinking process, extended with strict citation checks, 2-lens inspiration blending, local HTML studio boards, hero and footer direction guides, motion rules, and automated Node scripts.
 
 ## License
 
