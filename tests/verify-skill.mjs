@@ -166,6 +166,11 @@ const validBrand = {
   },
   craft: {
     physicalMetaphor: 'Thermal cafe receipt clipped to a warm walnut counter tray.',
+    inspiration: {
+      inDomain: 'Reviewed live receipt-style finance apps plus Dribbble and Lapa Ninja clean ledger layouts.',
+      outsideIndustry: 'Studied physical vintage cafe receipt pads and letterpress counter dockets outside software UI.',
+      blendPrinciple: 'Paired clear digital entry ergonomics with quiet paper warmth and hairline receipt structure.'
+    },
     macroLayout: 'Asymmetric editorial receipt rail on left, live tally sheet on right.',
     motionLanguage: {
       feel: 'Crisp paper-tear detent with damped spring settle',
@@ -485,6 +490,21 @@ test('check-design-system enforces 10+ sources, all 6 categories, 6+ domains, an
   ];
   unverifiedOk.ux.interviewQuestions = ['Walk me through the last time you tracked a small purchase.'];
   assert.equal(validateDesignSystem(unverifiedOk).ok, true);
+});
+
+// 5l. 2-Lens Inspiration gate (enforce inDomain, outsideIndustry, blendPrinciple)
+test('check-design-system rejects missing craft.inspiration fields', () => {
+  const noInsp = structuredClone(validBrand);
+  delete noInsp.craft.inspiration;
+  const r1 = validateDesignSystem(noInsp);
+  assert.equal(r1.ok, false);
+  assert.ok(r1.errors.some((e) => e.includes('craft.inspiration')));
+
+  const partialInsp = structuredClone(validBrand);
+  partialInsp.craft.inspiration.outsideIndustry = '';
+  const r2 = validateDesignSystem(partialInsp);
+  assert.equal(r2.ok, false);
+  assert.ok(r2.errors.some((e) => e.includes('craft.inspiration.outsideIndustry')));
 });
 
 // 6. End-to-end CLI smoke test in a temp directory

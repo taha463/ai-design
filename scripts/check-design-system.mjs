@@ -223,6 +223,15 @@ export function validateDesignSystem(ds) {
     if (!isFilled(ds.craft.physicalMetaphor)) {
       errors.push('9. Craft: craft.physicalMetaphor is required (concrete real-world material/artifact).');
     }
+    if (!ds.craft.inspiration || typeof ds.craft.inspiration !== 'object') {
+      errors.push('9. Craft: craft.inspiration (inDomain, outsideIndustry, blendPrinciple) is required — complete both in-domain and outside-industry inspiration.');
+    } else {
+      for (const ik of ['inDomain', 'outsideIndustry', 'blendPrinciple']) {
+        if (!isFilled(ds.craft.inspiration[ik])) {
+          errors.push(`9. Craft: craft.inspiration.${ik} is required (never skip 2-lens inspiration blending).`);
+        }
+      }
+    }
     if (!isFilled(ds.craft.macroLayout)) {
       errors.push('9. Craft: craft.macroLayout is required.');
     }

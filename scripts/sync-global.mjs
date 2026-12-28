@@ -14,6 +14,10 @@ const targets = [
 for (const dst of targets) {
   if (path.resolve(dst) === srcDir) continue;
   fs.mkdirSync(dst, { recursive: true });
-  fs.cpSync(srcDir, dst, { recursive: true, force: true });
+  fs.cpSync(srcDir, dst, {
+    recursive: true,
+    force: true,
+    filter: (p) => !p.split(path.sep).includes('.git')
+  });
   console.log(`Synced -> ${dst}`);
 }
