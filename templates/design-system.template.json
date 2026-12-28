@@ -1,0 +1,139 @@
+{
+  "$comment": "Canonical 8-Part Design System schema. Validate with: node scripts/check-design-system.mjs <file>",
+  "brand": {
+    "name": "[BRAND_NAME]",
+    "audience": "[EXACT_CUSTOMER_TIER_AND_CULTURAL_WORLD]",
+    "story": "[BRAND_STORY_LEGACY_AND_POINT_OF_VIEW]",
+    "summary": "[BRAND_STYLE_IN_YOUR_OWN_WORDS]",
+    "tone": "[TONE_DESCRIPTION]",
+    "density": "[DENSITY_DESCRIPTION]",
+    "shapeLanguage": "[SHAPE_LANGUAGE_DESCRIPTION]",
+    "colorUsage": "[USE_OF_COLOUR_DESCRIPTION]",
+    "feelWords": ["[WORD_1]", "[WORD_2]", "[WORD_3]"],
+    "notWord": "[NOT_WORD]"
+  },
+  "ux": {
+    "researchSources": [
+      {
+        "category": "research-paper | article | blog | news | review | public-platform",
+        "source": "[REAL_PAPER_ARTICLE_BLOG_NEWS_REVIEW_OR_PLATFORM_NAME]",
+        "url": "https://[SPECIFIC_DEEP_LINK_URL_NEVER_BARE_HOMEPAGE_OR_user-supplied_OR_unverified-assumption]",
+        "finding": "[EXACT_OBSERVED_USER_PAIN_POINT_STUDY_EVIDENCE_OR_BEHAVIOUR]"
+      }
+    ],
+    "interviewQuestions": [
+      "[NON_LEADING_OPEN_ENDED_QUESTION_FOR_REAL_USERS]"
+    ],
+    "problemStatement": "[WHO_STRUGGLES_WITH_WHAT_AND_WHY_CURRENT_SOLUTIONS_FAIL]",
+    "goalStatement": "[MEASURABLE_USER_OUTCOME_THE_INTERFACE_ENABLES]",
+    "primaryPersona": {
+      "name": "[PERSONA_NAME_AND_ROLE]",
+      "goal": "[PRIMARY_USER_GOAL]",
+      "frustration": "[KEY_PAIN_POINT_OR_ANXIETY]",
+      "need": "[WHAT_THE_PRODUCT_MUST_PROVIDE]"
+    },
+    "informationArchitecture": ["[PRIMARY_SECTION_1]", "[PRIMARY_SECTION_2]"],
+    "rapidSketchingCompleted": true,
+    "lowFiWireframeCompleted": true,
+    "colorBlindSafe": true
+  },
+  "logo": {
+    "type": "wordmark | mark+wordmark",
+    "lightBackground": {
+      "value": "[LOGO_TEXT_OR_SVG_PATH_FOR_LIGHT_BG]",
+      "color": "[HEX_OR_OKLCH]"
+    },
+    "darkBackground": {
+      "value": "[LOGO_TEXT_OR_SVG_PATH_FOR_DARK_BG]",
+      "color": "[HEX_OR_OKLCH]"
+    }
+  },
+  "typography": {
+    "headingFont": {
+      "family": "[HEADING_FONT_FAMILY]",
+      "weights": [400, 600],
+      "fallback": "serif | sans-serif"
+    },
+    "bodyFont": {
+      "family": "[BODY_FONT_FAMILY]",
+      "weights": [400, 500, 600],
+      "fallback": "sans-serif | serif"
+    },
+    "monoFont": {
+      "family": "[OPTIONAL_MONO_FONT_OR_NULL]",
+      "usage": "values and specs only"
+    }
+  },
+  "fontSizes": {
+    "display": { "size": "48px", "lineHeight": "1.08", "weight": 600, "letterSpacing": "-0.02em" },
+    "h1": { "size": "36px", "lineHeight": "1.15", "weight": 600, "letterSpacing": "-0.02em" },
+    "h2": { "size": "24px", "lineHeight": "1.25", "weight": 600, "letterSpacing": "-0.01em" },
+    "body": { "size": "16px", "lineHeight": "1.5", "weight": 400, "letterSpacing": "0em" },
+    "small": { "size": "13px", "lineHeight": "1.4", "weight": 400, "letterSpacing": "0em" }
+  },
+  "colors": {
+    "allowGradients": false,
+    "roles": {
+      "background": { "value": "[HEX_OR_OKLCH]", "usage": "Main page canvas" },
+      "surface": { "value": "[HEX_OR_OKLCH]", "usage": "Elevated cards and panels" },
+      "text": { "value": "[HEX_OR_OKLCH]", "usage": "Primary copy and headings" },
+      "mutedText": { "value": "[HEX_OR_OKLCH]", "usage": "Secondary labels and captions" },
+      "primary": { "value": "[HEX_OR_OKLCH]", "usage": "Primary interactive action fill" },
+      "primaryForeground": { "value": "[HEX_OR_OKLCH]", "usage": "Text/icon on primary fill" },
+      "accent": { "value": "[HEX_OR_OKLCH]", "usage": "Brand highlight and focus ring" },
+      "border": { "value": "[HEX_OR_OKLCH]", "usage": "Hairline dividers and input strokes" }
+    }
+  },
+  "buttons": {
+    "primary": {
+      "default": { "bg": "role:primary", "text": "role:primaryForeground", "border": "none" },
+      "hover": { "bg": "[HEX_OR_OKLCH]", "text": "role:primaryForeground" },
+      "active": { "bg": "[HEX_OR_OKLCH]", "text": "role:primaryForeground" },
+      "focus": { "ring": "2px solid role:accent" },
+      "disabled": { "opacity": 0.45 }
+    },
+    "secondary": {
+      "default": { "bg": "role:surface", "text": "role:text", "border": "1px solid role:border" },
+      "hover": { "bg": "[HEX_OR_OKLCH]", "text": "role:text" },
+      "active": { "bg": "[HEX_OR_OKLCH]", "text": "role:text" },
+      "focus": { "ring": "2px solid role:accent" },
+      "disabled": { "opacity": 0.45 }
+    }
+  },
+  "icons": {
+    "style": "outline | solid | duotone",
+    "strokeWeight": "1.75px",
+    "defaultSize": "20px",
+    "source": "[ICON_LIBRARY_OR_CUSTOM_SET]"
+  },
+  "imagery": {
+    "subject": "[WHAT_APPEARS_IN_PHOTOS_OR_ILLUSTRATIONS]",
+    "mood": "[LIGHTING_EMOTION_AND_PALETTE_TREATMENT]",
+    "crop": "[ASPECT_RATIO_FRAMING_AND_CORNER_RULES]"
+  },
+  "spacing": {
+    "unit": "4px",
+    "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px"],
+    "cornerRadius": "8px"
+  },
+  "craft": {
+    "physicalMetaphor": "[CONCRETE_REAL_WORLD_MATERIAL_OR_ARTIFACT]",
+    "heroArchitecture": "[HERO_GEOMETRY_CHOSEN_FROM_RAPID_SKETCHES_AND_8_HERO_LENSES_BY_BRAND_DEMAND]",
+    "macroLayout": "[MACRO_GRID_AND_SECTION_RHYTHM]",
+    "footerDirection": "[SINGLE_LENS_OR_2_TO_3_STYLE_HYBRID_OR_FRESH_ORIGINAL_CLOSING_CONCEPT_NEVER_REPEATING_GIANT_WORDMARK_AUTOPILOT]",
+    "motionLanguage": {
+      "feel": "[TACTILE_MOTION_CHARACTER]",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "scrollBehavior": "[INTENTIONAL_SCROLL_CHOREOGRAPHY_NOT_GENERIC_FADE]"
+    },
+    "signatureComponents": [
+      {
+        "name": "[BRAND_NATIVE_SIGNATURE_COMPONENT]",
+        "interaction": "[EXACT_TACTILE_INTERACTION_AND_PHYSICS]",
+        "whereUsed": "[TARGET_SCREEN_OR_SECTION]"
+      }
+    ]
+  },
+  "missingAssets": [],
+  "unreadableValues": []
+}

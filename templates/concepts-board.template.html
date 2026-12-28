@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[PROJECT_NAME] — 3-Concept Full Landing-Page Studio</title>
+  <style>
+    /* Neutral studio chrome only — never leak studio colours into concept frames */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ecebe8;
+      color: #18181b;
+    }
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d4d4d8;
+    }
+    .studio-title { font-weight: 600; font-size: 14px; }
+    .studio-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .studio-divider { width: 1px; height: 22px; background: #d4d4d8; margin: 0 4px; }
+    .studio-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      color: #18181b;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .studio-btn[aria-pressed="true"] {
+      background: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+    .canvas {
+      padding: 24px;
+      background-image: radial-gradient(#c8c6c0 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: calc(100vh - 56px);
+    }
+    /* Default: Full-width desktop view of the active concept (never squeezed to mobile width!) */
+    .artboard {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .artboard.is-active {
+      display: flex;
+    }
+    .artboard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      color: #52525b;
+    }
+    .artboard-meta strong { font-size: 15px; color: #18181b; }
+    .artboard-frame {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 780px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      transition: max-width 0.25s ease;
+    }
+    /* Mobile preview mode */
+    body.mobile-preview .artboard-frame {
+      max-width: 375px;
+      margin: 0 auto;
+    }
+    /* Compare All 3 overview mode (stacked full-width desktop frames or side-by-side on ultrawide) */
+    body.compare-all .canvas {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    body.compare-all .artboard {
+      display: flex;
+      width: 100%;
+    }
+    /* Built-in Cover-the-Logo Test: masks any [data-brand-logo] element */
+    body.cover-logo [data-brand-logo] {
+      filter: blur(12px);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .concept-placeholder {
+      padding: 48px;
+      color: #52525b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-title">[PROJECT_NAME] — 3-Concept Full Landing-Page Studio</div>
+    <div class="studio-group" role="group" aria-label="Concept switcher">
+      <button class="studio-btn" data-tab="concept-1" aria-pressed="true">Concept 1</button>
+      <button class="studio-btn" data-tab="concept-2" aria-pressed="false">Concept 2</button>
+      <button class="studio-btn" data-tab="concept-3" aria-pressed="false">Concept 3</button>
+      <button class="studio-btn" data-tab="all" aria-pressed="false">Compare All 3</button>
+      <span class="studio-divider" aria-hidden="true"></span>
+      <button class="studio-btn" id="btn-desktop" aria-pressed="true">Desktop</button>
+      <button class="studio-btn" id="btn-mobile" aria-pressed="false">Mobile (375px)</button>
+      <button class="studio-btn" id="btn-cover-logo" aria-pressed="false">Cover-the-Logo Test</button>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <section class="artboard is-active" data-board="concept-1" aria-label="Concept 1">
+      <div class="artboard-meta">
+        <strong>Concept 1 — [CONCEPT_1_NAME]</strong>
+        <span>Metaphor: [PHYSICAL_METAPHOR_1]</span>
+      </div>
+      <div class="artboard-frame" id="concept-1">
+        <div class="concept-placeholder">
+          Build a COMPLETE full-width desktop landing page for Concept 1 (Nav + Hero + 2–3 signature body sections + Footer) with real fonts, real theme-matched imagery or refined editorial/botanical SVG illustrations, and live motion. Mark logos with <code>data-brand-logo</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard" data-board="concept-2" aria-label="Concept 2">
+      <div class="artboard-meta">
+        <strong>Concept 2 — [CONCEPT_2_NAME]</strong>
+        <span>Metaphor: [PHYSICAL_METAPHOR_2]</span>
+      </div>
+      <div class="artboard-frame" id="concept-2">
+        <div class="concept-placeholder">
+          Build a COMPLETE full-width desktop landing page for Concept 2 with a radically different layout skeleton, physical metaphor, imagery/illustration treatment, and signature interaction.
+        </div>
+      </div>
+    </section>
+
+    <section class="artboard" data-board="concept-3" aria-label="Concept 3">
+      <div class="artboard-meta">
+        <strong>Concept 3 — [CONCEPT_3_NAME]</strong>
+        <span>Metaphor: [PHYSICAL_METAPHOR_3]</span>
+      </div>
+      <div class="artboard-frame" id="concept-3">
+        <div class="concept-placeholder">
+          Build a COMPLETE full-width desktop landing page for Concept 3 with a third incompatible layout direction, materiality, imagery/illustration craft, and signature interaction.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabBtns = document.querySelectorAll('[data-tab]');
+    const boards = document.querySelectorAll('[data-board]');
+    const btnDesktop = document.getElementById('btn-desktop');
+    const btnMobile = document.getElementById('btn-mobile');
+    const btnCover = document.getElementById('btn-cover-logo');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (target === 'all') {
+          document.body.classList.add('compare-all');
+        } else {
+          document.body.classList.remove('compare-all');
+          boards.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-board') === target));
+        }
+      });
+    });
+
+    btnDesktop.addEventListener('click', () => {
+      document.body.classList.remove('mobile-preview');
+      btnDesktop.setAttribute('aria-pressed', 'true');
+      btnMobile.setAttribute('aria-pressed', 'false');
+    });
+    btnMobile.addEventListener('click', () => {
+      document.body.classList.add('mobile-preview');
+      btnMobile.setAttribute('aria-pressed', 'true');
+      btnDesktop.setAttribute('aria-pressed', 'false');
+    });
+    btnCover.addEventListener('click', () => {
+      const active = document.body.classList.toggle('cover-logo');
+      btnCover.setAttribute('aria-pressed', String(active));
+    });
+  </script>
+</body>
+</html>

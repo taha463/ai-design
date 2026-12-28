@@ -1,0 +1,52 @@
+/*
+ * Brand Design Tokens Template
+ * Generate from a validated design-system.json with:
+ *   node scripts/generate-tokens.mjs path/to/design-system.json path/to/tokens.css
+ * Never copy another brand's tokens into a new project.
+ */
+
+:root {
+  /* Named Colour Roles (prefer OKLCH or exact brand hex) */
+  --color-background: [VALUE];
+  --color-surface: [VALUE];
+  --color-text: [VALUE];
+  --color-muted-text: [VALUE];
+  --color-primary: [VALUE];
+  --color-primary-foreground: [VALUE];
+  --color-accent: [VALUE];
+  --color-border: [VALUE];
+
+  /* Typography (Two fonts + optional mono strictly for values & specs) */
+  --font-heading: [HEADING_FONT], serif;
+  --font-body: [BODY_FONT], sans-serif;
+  --font-mono: [MONO_FONT], ui-monospace, monospace;
+
+  /* 5-Step Font Size Scale */
+  --text-display: 48px;
+  --leading-display: 1.08;
+  --text-h1: 36px;
+  --leading-h1: 1.15;
+  --text-h2: 24px;
+  --leading-h2: 1.25;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-small: 13px;
+  --leading-small: 1.4;
+
+  /* Single Spacing Scale & Single Corner Radius */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-base: 8px;
+
+  /* Brand Motion Tokens */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+}

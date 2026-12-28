@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[BRAND_NAME] — Design System</title>
+  <!-- Bind your generated tokens.css here. Never hardcode template brand colours or fonts. -->
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    /* Structural layout only — all visual values come from tokens.css */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+    }
+    .ds-sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .ds-header {
+      padding: var(--space-7);
+      border-radius: var(--radius-base);
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .ds-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-border);
+    }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    .specimen {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+    }
+    .specimen-label {
+      font-weight: 600;
+      font-size: var(--text-small);
+    }
+    .specimen-spec {
+      font-family: var(--font-mono);
+      font-size: var(--text-small);
+      color: var(--color-muted-text);
+    }
+    .swatch {
+      height: 72px;
+      border-radius: var(--radius-base);
+      border: 1px solid var(--color-border);
+    }
+  </style>
+</head>
+<body>
+  <main class="ds-sheet">
+    <header class="ds-header">
+      <div>[BRAND_LOGO_MARK]</div>
+      <h1 style="margin:0; font-family:var(--font-heading); font-size:var(--text-display); line-height:var(--leading-display);">[BRAND_NAME] Design System</h1>
+      <p style="margin:0;">[ONE_LINE_BRAND_CHARACTER_SUMMARY]</p>
+    </header>
+
+    <!-- 01. Brand & Logo -->
+    <section class="ds-section" id="brand">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">01. Brand &amp; Logo</h2>
+      <div class="ds-grid">
+        <div class="specimen"><div class="specimen-label">Tone</div><div>[TONE_RULES]</div></div>
+        <div class="specimen"><div class="specimen-label">Density</div><div>[DENSITY_RULES]</div></div>
+        <div class="specimen"><div class="specimen-label">Shape</div><div>[SHAPE_LANGUAGE_RULES]</div></div>
+      </div>
+      <div class="ds-grid">
+        <div class="specimen">
+          <div class="specimen-label">Logo — Light Background</div>
+          <div style="padding:var(--space-5); background:var(--color-background); border-radius:var(--radius-base);">[LOGO_LIGHT_BG]</div>
+          <div class="specimen-spec">on --color-background</div>
+        </div>
+        <div class="specimen">
+          <div class="specimen-label">Logo — Dark Background</div>
+          <div style="padding:var(--space-5); background:var(--color-text); color:var(--color-background); border-radius:var(--radius-base);">[LOGO_DARK_BG]</div>
+          <div class="specimen-spec">on --color-text</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Colour -->
+    <section class="ds-section" id="colour">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">02. Colour</h2>
+      <div class="ds-grid">
+        <!-- Repeat specimen: label + swatch example + spec line -->
+        <div class="specimen">
+          <div class="specimen-label">Background</div>
+          <div class="swatch" style="background:var(--color-background);"></div>
+          <div class="specimen-spec">--color-background · [VALUE]</div>
+        </div>
+        <div class="specimen">
+          <div class="specimen-label">Text</div>
+          <div class="swatch" style="background:var(--color-text);"></div>
+          <div class="specimen-spec">--color-text · [VALUE]</div>
+        </div>
+        <div class="specimen">
+          <div class="specimen-label">Primary</div>
+          <div class="swatch" style="background:var(--color-primary);"></div>
+          <div class="specimen-spec">--color-primary · [VALUE]</div>
+        </div>
+        <div class="specimen">
+          <div class="specimen-label">Accent</div>
+          <div class="swatch" style="background:var(--color-accent);"></div>
+          <div class="specimen-spec">--color-accent · [VALUE]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Typography & 5-Step Font Scale -->
+    <section class="ds-section" id="typography">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">03. Typography</h2>
+      <div class="specimen">
+        <div class="specimen-label">Display</div>
+        <div style="font-family:var(--font-heading); font-size:var(--text-display); line-height:var(--leading-display);">[BRAND_HEADLINE_SAMPLE]</div>
+        <div class="specimen-spec">--font-heading · --text-display</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">H1 / H2 / Body / Small</div>
+        <div>[RENDER_ALL_FIVE_SCALE_STEPS_WITH_SPEC_LINES]</div>
+        <div class="specimen-spec">5-step scale bound to tokens.css</div>
+      </div>
+    </section>
+
+    <!-- 04. Components (Buttons & States) -->
+    <section class="ds-section" id="components">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">04. Components — Buttons</h2>
+      <div class="ds-grid">
+        <div class="specimen">
+          <div class="specimen-label">Primary Button (Default / Hover / Active / Focus / Disabled)</div>
+          <div>[RENDER_PRIMARY_STATES]</div>
+          <div class="specimen-spec">--color-primary · --radius-base</div>
+        </div>
+        <div class="specimen">
+          <div class="specimen-label">Secondary Button (Default / Hover / Active / Focus / Disabled)</div>
+          <div>[RENDER_SECONDARY_STATES]</div>
+          <div class="specimen-spec">--color-surface · --color-border</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Icons -->
+    <section class="ds-section" id="icons">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">05. Icons</h2>
+      <div class="specimen">
+        <div class="specimen-label">Icon Set (One Style, One Stroke Weight)</div>
+        <div>[SOURCE_ICONS_OR_LABELLED_PLACEHOLDER]</div>
+        <div class="specimen-spec">style: [STYLE] · stroke: [STROKE_WEIGHT] · size: [SIZE]</div>
+      </div>
+    </section>
+
+    <!-- 06. Photos & Illustration -->
+    <section class="ds-section" id="imagery">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">06. Photos &amp; Illustration</h2>
+      <div class="ds-grid">
+        <div class="specimen"><div class="specimen-label">Subject</div><div>[SUBJECT_RULE]</div></div>
+        <div class="specimen"><div class="specimen-label">Mood</div><div>[MOOD_RULE]</div></div>
+        <div class="specimen"><div class="specimen-label">Crop</div><div>[CROP_RULE]</div></div>
+      </div>
+    </section>
+
+    <!-- 07. Spacing & Corner Radius -->
+    <section class="ds-section" id="spacing">
+      <h2 style="margin:0; font-family:var(--font-heading); font-size:var(--text-h1);">07. Spacing &amp; Corner Radius</h2>
+      <div class="specimen">
+        <div class="specimen-label">Single Scale &amp; Single Corner Radius</div>
+        <div>[VISUAL_SPACING_BARS_AND_RADIUS_SPECIMEN]</div>
+        <div class="specimen-spec">scale: [SCALE] · --radius-base: [RADIUS]</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

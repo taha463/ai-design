@@ -1,0 +1,32 @@
+{
+  "$comment": "Step 1B Brand Seed — fill before creating the Design System. Never copy values from another brand.",
+  "brandName": "[BRAND_NAME]",
+  "audience": "[EXACT_CUSTOMER_AND_POSITIONING_EG_UPSCALE_GUESTS_OR_INDIE_DEVS]",
+  "brandStory": "[WHY_THIS_BRAND_EXISTS_AND_THE_LEGACY_FEELING_IT_CREATES]",
+  "startingPoint": "from-scratch | existing-website",
+  "sourceUrlOrArtboard": "[URL_OR_PAPER_ARTBOARD_NAME]",
+  "feelWords": [
+    "[WORD_1_HOW_IT_SHOULD_FEEL]",
+    "[WORD_2_HOW_IT_SHOULD_FEEL]",
+    "[WORD_3_HOW_IT_SHOULD_FEEL]"
+  ],
+  "notWord": "[ONE_WORD_IT_SHOULD_NOT_FEEL]",
+  "references": [
+    {
+      "source": "getdesign.md | fontpair.co/playground | custom",
+      "url": "[REFERENCE_URL]",
+      "whatToBorrow": "[STRUCTURE_OR_CONCEPT_ONLY]"
+    }
+  ],
+  "fonts": {
+    "heading": "[HEADING_FONT_FAMILY]",
+    "body": "[BODY_FONT_FAMILY]",
+    "monoOptional": "[MONO_FONT_FOR_VALUES_AND_SPECS_OR_NULL]"
+  },
+  "seedColors": {
+    "background": "[HEX_OR_OKLCH]",
+    "text": "[HEX_OR_OKLCH]",
+    "primary": "[HEX_OR_OKLCH]",
+    "accent": "[HEX_OR_OKLCH]"
+  }
+}

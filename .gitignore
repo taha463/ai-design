@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary / Generated Output
+node_modules/
+*.log
+tmp/
+dist/
