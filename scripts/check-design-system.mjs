@@ -6,6 +6,53 @@ import { fileURLToPath } from 'node:url';
 const COLOR_RE = /^(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|oklch\([^)]+\)|rgb\([^)]+\)|hsl\([^)]+\))$/;
 const PLACEHOLDER_RE = /\[[A-Z0-9_ -]+\]/;
 
+function isWarmBeigeCanvas(raw) {
+  if (typeof raw !== 'string') return false;
+  const s = raw.trim().toLowerCase();
+  let r, g, b;
+  const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/);
+  if (hex) {
+    const h = hex[1].length === 3 ? hex[1].split('').map((c) => c + c).join('') : hex[1].slice(0, 6);
+    r = parseInt(h.slice(0, 2), 16) / 255;
+    g = parseInt(h.slice(2, 4), 16) / 255;
+    b = parseInt(h.slice(4, 6), 16) / 255;
+  } else {
+    const rgb = s.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/);
+    if (rgb) {
+      r = Number(rgb[1]) / 255;
+      g = Number(rgb[2]) / 255;
+      b = Number(rgb[3]) / 255;
+    } else {
+      const ok = s.match(/^oklch\(\s*([0-9.]+)(%?)\s+([0-9.]+)\s+([0-9.]+)/);
+      if (ok) {
+        const L = ok[2] === '%' ? Number(ok[1]) / 100 : Number(ok[1]);
+        const C = Number(ok[3]);
+        const H = Number(ok[4]);
+        return L >= 0.90 && L <= 0.985 && C >= 0.01 && C <= 0.08 && H >= 50 && H <= 105;
+      }
+      const hsl = s.match(/^hsl\(\s*([0-9.]+)\s*,\s*([0-9.]+)%\s*,\s*([0-9.]+)%\s*\)$/);
+      if (hsl) {
+        const H = Number(hsl[1]);
+        const S = Number(hsl[2]) / 100;
+        const L = Number(hsl[3]) / 100;
+        return L >= 0.86 && L <= 0.985 && H >= 22 && H <= 56 && S >= 0.08 && S <= 0.65;
+      }
+      return false;
+    }
+  }
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const L = (max + min) / 2;
+  const d = max - min;
+  if (d === 0) return false;
+  const S = L > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let H;
+  if (max === r) H = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+  else if (max === g) H = ((b - r) / d + 2) * 60;
+  else H = ((r - g) / d + 4) * 60;
+  return L >= 0.86 && L <= 0.985 && H >= 22 && H <= 56 && S >= 0.08 && S <= 0.65;
+}
+
 function isFilled(val) {
   return typeof val === 'string' && val.trim().length > 0 && !PLACEHOLDER_RE.test(val);
 }
@@ -176,6 +223,9 @@ export function validateDesignSystem(ds) {
       if (isFilled(def?.value) && !COLOR_RE.test(def.value.trim())) {
         errors.push(`4. Color: role "${role}" has invalid colour syntax "${def.value}".`);
       }
+    }
+    if (ds.colors.allowWarmBeigeCanvas !== true && isWarmBeigeCanvas(roles.background?.value)) {
+      errors.push(`4. Color: colors.roles.background ("${roles.background.value}") is a warm beige full-page canvas. Restrict warm beige to 1-2 sections only and choose a different canvas (or set colors.allowWarmBeigeCanvas: true only if the user explicitly requested it).`);
     }
   }
 

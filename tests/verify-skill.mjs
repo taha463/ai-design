@@ -122,7 +122,7 @@ const validBrand = {
   colors: {
     allowGradients: false,
     roles: {
-      background: { value: '#f7f4ef', usage: 'Main page canvas' },
+      background: { value: '#fafafa', usage: 'Main page canvas' },
       surface: { value: '#ffffff', usage: 'Cards' },
       text: { value: '#1b1917', usage: 'Primary ink' },
       mutedText: { value: '#6b645c', usage: 'Secondary labels' },
@@ -261,7 +261,7 @@ test('fails when craft has 0 or >2 signature components or missing physical meta
 // 3. Token generation produces CSS custom properties + motion tokens + Tailwind @theme
 test('generateTokensCss outputs semantic roles, fonts, 5 steps, radius, and motion tokens', () => {
   const css = generateTokensCss(validBrand);
-  assert.ok(css.includes('--color-background: #f7f4ef;'));
+  assert.ok(css.includes('--color-background: #fafafa;'));
   assert.ok(css.includes('--font-heading: "Fraunces", serif;'));
   assert.ok(css.includes('--radius-base: 12px;'));
   assert.ok(css.includes('--ease-brand: cubic-bezier(0.22, 1, 0.36, 1);'));
@@ -536,6 +536,27 @@ test('check-design-system enforces structured craft.inspiration fields, liveProd
   const rTrace = validateDesignSystem(noTrace);
   assert.equal(rTrace.ok, false);
   assert.ok(rTrace.errors.some((e) => e.includes('uiTrace')));
+});
+
+// 5m. Warm-beige full-page canvas restriction (restrict to 1-2 sections unless explicitly allowed)
+test('check-design-system rejects warm beige full-page background unless allowWarmBeigeCanvas is true', () => {
+  const beigeHex = structuredClone(validBrand);
+  beigeHex.colors.roles.background.value = '#f6f2e9';
+  const rHex = validateDesignSystem(beigeHex);
+  assert.equal(rHex.ok, false);
+  assert.ok(rHex.errors.some((e) => e.includes('warm beige full-page canvas')));
+
+  const beigeOklch = structuredClone(validBrand);
+  beigeOklch.colors.roles.background.value = 'oklch(0.95 0.02 85)';
+  assert.equal(validateDesignSystem(beigeOklch).ok, false);
+
+  const beigeAllowed = structuredClone(beigeHex);
+  beigeAllowed.colors.allowWarmBeigeCanvas = true;
+  assert.equal(validateDesignSystem(beigeAllowed).ok, true);
+
+  const coolCanvas = structuredClone(validBrand);
+  coolCanvas.colors.roles.background.value = '#f4f6f9';
+  assert.equal(validateDesignSystem(coolCanvas).ok, true);
 });
 
 // 6. End-to-end CLI smoke test in a temp directory

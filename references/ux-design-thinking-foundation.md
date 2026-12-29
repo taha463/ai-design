@@ -39,7 +39,7 @@ AI models love to cheat on UX research by inventing fictional personas ("Sarah, 
 
 | Order | UX Step | Anti-Cheat Rule / Output |
 |---|---|---|
-| **1** | **Real Secondary Research + Research Questions** | Run `search_web` for real reviews/complaints/competitors + save verifiable URLs; write non-leading interview questions for any gaps. |
+| **1** | **Real Secondary Research + Research Questions + 2-Lens Design Inspiration** | Run `search_web` for real reviews/complaints/competitors + save verifiable URLs; write non-leading interview questions; AND complete **2-Lens Design Inspiration** ([creative-direction-and-craft.md](./creative-direction-and-craft.md)) and display both lenses inside `ux-foundation-and-wireframe.html` before sketching. |
 | **2** | **Empathize (Persona, Empathy Map, Competitor UX Gap, Affinity)** | Every goal, frustration, and quote must trace to a cited source (or be tagged `[UNVERIFIED ASSUMPTION]`). |
 | **3** | **Define (Problem Statement & Goal Statement)** | Grounded in the cited UX gap; clarity over decoration. |
 | **4** | **Information Architecture (IA)** | Navigation & screen hierarchy tree (`Root -> Sections -> Actions`). |
@@ -135,7 +135,7 @@ Humans fold paper into 8 boxes and sketch 8 rough ideas in 8 minutes to break pa
 
 - **What happens in Rapid Sketching:**
   1. Pick the **single most critical screen or user problem** from your Storyboard (including the opening hero flow).
-  2. **Suspend judgment & break layout autopilot** — generate **6 to 8 rough, radically different structural sketches** (no colours, no typography polish, no final imagery, no CSS flair). Pull genuinely diverse opening geometries from [hero-architecture-and-opening-craft.md](./hero-architecture-and-opening-craft.md) (*Full-Bleed Atmospheric Stage, Monumental Typographic Poster, Top Copy -> Wide Stage Below, Asymmetric Magazine Spread, Corner-Anchored Minimalism, Interactive Artifact Centerpiece, Horizontal Banded Panorama, Full-Bleed Architectural Split*) plus fresh flows that fit the problem — **never sketch 6–8 slight variations of the same left-text / right-image split**.
+  2. **Suspend judgment & break layout autopilot** — generate **6 to 8 rough, radically different structural sketches** (no colours, no typography polish, no final imagery, no CSS flair) **built directly from your Step 1 2-Lens Design Inspiration** (in-domain + outside-industry DNA) and diverse geometries from [hero-architecture-and-opening-craft.md](./hero-architecture-and-opening-craft.md) — **never** sketch 6–8 slight variations of the same left-text / right-image split.
   3. Render them as **rough ASCII box-sketches** OR a **quick 2×4 grayscale SVG/HTML thumbnail grid** showing different layout mechanics (e.g., single-action focus, split step-by-step, bottom-sheet quick trigger, timeline rail, card-guided flow, search-first, etc.).
   4. Write a **1-line critique** under each sketch explaining what works and what fails for the persona.
   5. **Bridge directly into Wireframe & 3 Concepts (Never Throw Away Your Sketches):** Advance the **#1 winning structure** (or a hybrid of 2) into the **Low-Fidelity Digital Wireframe**, AND carry the **top 3 strongest, structurally distinct sketches** directly into Pass 1's **3-Concept Divergence** (`concepts-board.html`) so each visual concept grows organically out of your Rapid Sketching exploration according to what the brand actually demands.
