@@ -561,7 +561,7 @@ test('check-design-system rejects warm beige full-page background unless allowWa
 
 // 5n. Stuck loading placeholder check (pstack Prove-It-Works)
 test('slop-audit catches unrendered Loading... placeholder text', () => {
-  const stuckHtml = '<main style="background:#fafafa;color:#1b1917;"><div>Loading 21-market dataset...</div></main>';
+  const stuckHtml = '<main style="background:#fafafa;color:#1b1917;"><div>Loading records...</div></main>';
   const findings = auditContent(validBrand, 'stuck.html', stuckHtml);
   assert.ok(findings.some((f) => f.rule === 'craft-loading-placeholder'), 'missing craft-loading-placeholder');
 });

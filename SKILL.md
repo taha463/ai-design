@@ -26,7 +26,7 @@ Every product gets its own design system before any page is coded. Zero carryove
 11. **Zero fake UX research ->** Follow [ux-design-thinking-foundation.md](./references/ux-design-thinking-foundation.md): real `search_web` citations (10+ deep links, all 6 categories, 6+ domains, max 1 Reddit link, zero bare homepages) or tag `[UNVERIFIED ASSUMPTION]` + non-leading interview questions.
 12. **5-Pass pipeline ->** Execute [anti-rush-craft-pipeline.md](./references/anti-rush-craft-pipeline.md) in order; never rush to one-shot code.
 13. **Verification gate ->** Run `node scripts/slop-audit.mjs <design-system.json> <target>`, cross-check [do-and-dont-visual-rules.md](./references/do-and-dont-visual-rules.md), and run the Whole-Experience Coherence Check + Cover-the-Logo Test.
-14. **Before declaring done (`Prove It Works`) ->** Open the **live rendered page** in Chrome *after* JS finishes loading and inspect full-page desktop + `375px` screenshots directly (never trust static HTML alone). Fail and fix on: stuck `"Loading..."` text, empty charts/SVGs, console errors, broken images, bare-bones diagram stubs inside hero cards, or timid/unfinished sections.
+14. **Before declaring done (`Prove It Works`) ->** Verify the live rendered page in Chrome after client scripts run, inspecting desktop + `375px` screenshots and console output directly. Proxies (static HTML, build logs) do not count. Fix any defect before handoff.
 
 ## Hard Bans (Never Ship)
 
