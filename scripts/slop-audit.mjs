@@ -282,6 +282,17 @@ export function auditContent(ds, filePath, content, options = {}) {
     }
   }
 
+  // Stuck loading placeholder check (pstack Prove-It-Works: catch unrendered "Loading..." states)
+  const loadingMatch = content.match(/>[^<]{0,20}\bLoading\s+[^<]{2,40}\.{3}\s*</i);
+  if (loadingMatch) {
+    findings.push({
+      file: filePath,
+      rule: 'craft-loading-placeholder',
+      message: `Unrendered loading placeholder found: "${loadingMatch[0].replace(/^>|<$/g, '').trim()}".`,
+      fix: 'Render real initial data or verify the live page in Chrome after JS finishes loading so no chart or section ships stuck in a loading state.'
+    });
+  }
+
   return findings;
 }
 

@@ -559,6 +559,13 @@ test('check-design-system rejects warm beige full-page background unless allowWa
   assert.equal(validateDesignSystem(coolCanvas).ok, true);
 });
 
+// 5n. Stuck loading placeholder check (pstack Prove-It-Works)
+test('slop-audit catches unrendered Loading... placeholder text', () => {
+  const stuckHtml = '<main style="background:#fafafa;color:#1b1917;"><div>Loading 21-market dataset...</div></main>';
+  const findings = auditContent(validBrand, 'stuck.html', stuckHtml);
+  assert.ok(findings.some((f) => f.rule === 'craft-loading-placeholder'), 'missing craft-loading-placeholder');
+});
+
 // 6. End-to-end CLI smoke test in a temp directory
 test('CLI scripts work end-to-end on real files', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-design-test-'));
