@@ -91,6 +91,10 @@ const validBrand = {
     ],
     problemStatement: 'Daily coffee regulars forget small cash/card cafe purchases and find corporate expense trackers slow and intimidating.',
     goalStatement: 'Let users log a coffee spend in under 5 seconds with calm receipt-like clarity and instant daily totals.',
+    successMetrics: [
+      'A first-time user can record a coffee purchase and see the updated daily total without extra menus.',
+      'All status indicators remain readable without relying on colour alone and render live with zero console errors.'
+    ],
     primaryPersona: {
       name: 'Nadia, 27, Independent Illustrator',
       goal: 'Track daily cafe spending without breaking her morning flow.',
@@ -564,6 +568,21 @@ test('slop-audit catches unrendered Loading... placeholder text', () => {
   const stuckHtml = '<main style="background:#fafafa;color:#1b1917;"><div>Loading records...</div></main>';
   const findings = auditContent(validBrand, 'stuck.html', stuckHtml);
   assert.ok(findings.some((f) => f.rule === 'craft-loading-placeholder'), 'missing craft-loading-placeholder');
+});
+
+// 5o. Project goals / measurable success metrics check
+test('check-design-system enforces at least 2 observable ux.successMetrics', () => {
+  const missingMetrics = structuredClone(validBrand);
+  delete missingMetrics.ux.successMetrics;
+  const r1 = validateDesignSystem(missingMetrics);
+  assert.equal(r1.ok, false);
+  assert.ok(r1.errors.some((e) => e.includes('ux.successMetrics')));
+
+  const oneMetric = structuredClone(validBrand);
+  oneMetric.ux.successMetrics = ['Only one check'];
+  const r2 = validateDesignSystem(oneMetric);
+  assert.equal(r2.ok, false);
+  assert.ok(r2.errors.some((e) => e.includes('ux.successMetrics')));
 });
 
 // 6. End-to-end CLI smoke test in a temp directory

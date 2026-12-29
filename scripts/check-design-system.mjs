@@ -166,6 +166,9 @@ export function validateDesignSystem(ds) {
     if (!isFilled(ds.ux.goalStatement)) {
       errors.push('ux.goalStatement is required when ux block is present.');
     }
+    if (!Array.isArray(ds.ux.successMetrics) || ds.ux.successMetrics.length < 2 || !ds.ux.successMetrics.every(isFilled)) {
+      errors.push('ux.successMetrics must contain at least 2 concrete observable checks measuring project and flow success.');
+    }
     for (const pk of ['name', 'goal', 'frustration', 'need']) {
       if (!isFilled(ds.ux.primaryPersona?.[pk])) {
         errors.push(`ux.primaryPersona.${pk} is required when ux block is present.`);

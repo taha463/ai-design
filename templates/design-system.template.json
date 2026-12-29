@@ -26,6 +26,10 @@
     ],
     "problemStatement": "[WHO_STRUGGLES_WITH_WHAT_AND_WHY_CURRENT_SOLUTIONS_FAIL]",
     "goalStatement": "[MEASURABLE_USER_OUTCOME_THE_INTERFACE_ENABLES]",
+    "successMetrics": [
+      "[OBSERVABLE_CHECK_1_FOR_OVERALL_PROJECT_SUCCESS]",
+      "[OBSERVABLE_CHECK_2_FOR_KEY_USER_FLOW_SUCCESS]"
+    ],
     "primaryPersona": {
       "name": "[PERSONA_NAME_AND_ROLE]",
       "goal": "[PRIMARY_USER_GOAL]",

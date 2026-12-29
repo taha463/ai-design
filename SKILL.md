@@ -11,6 +11,14 @@ description: >-
 
 Every product gets its own design system before any page is coded. Zero carryover of colours, fonts, copy, logos, icons, or imagery from prior projects or templates.
 
+## Design Principles
+
+- **One world:** even standout moments serve the whole, never show off on their own.
+- **Coherence over flash:** ordinary + coherent beats impressive + disconnected.
+- **Clarity in high-stakes moments:** never trade comprehension for decoration.
+- **Structure before pixels:** research, inspiration, and wireframes come before CSS.
+- **Evidence over guesses:** cite real sources, measure against `ux.successMetrics`, verify live output.
+
 ## Hard Rules (Trigger -> Action)
 
 1. **New project or full redesign ->** STOP before research, concepts, or code. Ask both **Ramble on** (plain, messy thoughts on what they want) and **Force creativity** (break away from category norms vs. stay familiar), and wait for their reply unless already answered.
